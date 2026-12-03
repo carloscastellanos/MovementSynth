@@ -137,7 +137,7 @@ const DEFAULT_CONFIG = {
   threshold: 28, // Pixel delta threshold (5 - 80)
   reverbMix: 0.48, // Wet mix (0 - 1)
   masterVolume: 0.75,
-  inactivityTimeout: 45, // Seconds (0 = off)
+  inactivityTimeout: 60, // Seconds (0 = off)
   showCameraGhost: true,
   kioskLocked: false
 };
@@ -535,7 +535,7 @@ export default function App() {
     return () => document.removeEventListener('fullscreenchange', onFullscreenChange);
   }, []);
 
-  // Keyboard shortcuts: 'H' toggles Kiosk UI Lock, 'R' resets installation
+  // Keyboard shortcuts: 'H' toggles Kiosk UI Lock, 'R' resets app
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'h' || e.key === 'H') {
@@ -604,7 +604,7 @@ export default function App() {
   }, [startWebcam]);
 
   // ==========================================================================
-  // KIOSK LIFECYCLE ACTIONS (Enter Installation & Auto-Reset)
+  // KIOSK LIFECYCLE ACTIONS (Enter Application & Auto-Reset)
   // ==========================================================================
 
   const handleEnterInstallation = async (forceSimulation = false) => {
@@ -1229,7 +1229,7 @@ export default function App() {
             {mode === 'active' && (
               <button
                 onClick={performKioskReset}
-                title="Reset Installation to Attract Screen (Shortcut: R)"
+                title="Reset to Attract Screen (Shortcut: R)"
                 className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-slate-900/80 border border-slate-700/70 text-slate-300 hover:text-white hover:bg-slate-800 transition"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
@@ -1258,7 +1258,7 @@ export default function App() {
             {/* Info Modal Toggle */}
             <button
               onClick={() => setShowInfoModal(true)}
-              title="About Installation"
+              title="About MovementSynth"
               className="p-2 rounded-lg bg-slate-900/80 border border-slate-700/70 text-slate-300 hover:text-white hover:bg-slate-800 transition"
             >
               <Info className="w-4 h-4" />
@@ -1298,8 +1298,8 @@ export default function App() {
         <div className="absolute inset-0 z-10 flex flex-col items-center justify-center p-6 text-center bg-slate-950/45 backdrop-blur-[2px]">
           <div className="max-w-xl w-full p-8 sm:p-10 rounded-3xl bg-slate-900/75 border border-slate-700/60 shadow-2xl backdrop-blur-xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 mb-5 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-cyan-300 text-xs font-mono uppercase tracking-widest">
-              <Sparkles className="w-3.5 h-3.5" />
-              Interactive Sound Sculpture
+              <Sparkles className="w-3.5 h-3.5" /> 
+              Interactive Sound Interface
             </div>
 
             <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-white mb-4">
@@ -1356,7 +1356,7 @@ export default function App() {
             <div className="flex items-center gap-2">
               <Sliders className="w-4 h-4 text-cyan-400" />
               <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-200">
-                Installation Parameters
+                Application Parameters
               </h3>
             </div>
             <span className="text-[11px] font-mono text-slate-400">
@@ -1470,6 +1470,7 @@ export default function App() {
                   <option value={15}>15 Seconds</option>
                   <option value={30}>30 Seconds</option>
                   <option value={45}>45 Seconds</option>
+                  <option value={60}>60 Seconds</option>
                   <option value={90}>90 Seconds</option>
                   <option value={0}>Disabled (Off)</option>
                 </select>
