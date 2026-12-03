@@ -57,6 +57,14 @@ const SCALES = {
     notes: ['A2', 'E3', 'A3', 'C4', 'E4', 'F4', 'G#4', 'B4'],
     hue: 340 // Crimson/Rose
   },
+  phrygian: {
+    name: 'Phrygian',
+    description: 'Like minor, but with a more exotic, darker edge',
+    // E Phrygian (E3 F3 G3 A3 B3 C4 D4 E4)
+    frequencies: [164.81, 174.61, 207.65, 220.00, 246.94, 261.63, 293.66, 329.63],
+    notes: ['E3', 'F3', 'G3', 'A3', 'B3', 'C4', 'D4', 'E4'],
+    hue: 86 // Olive
+  },
   ambientDrone: {
     name: 'Fifths & Octaves Drone',
     description: 'Meditative, pure harmonic overtone series',
@@ -138,7 +146,7 @@ const DEFAULT_CONFIG = {
 // WEB AUDIO API ENGINE (Self-Contained Class)
 // ============================================================================
 
-class KinetophoneAudioEngine {
+class MovementSynthAudioEngine {
   constructor() {
     this.ctx = null;
     this.masterGain = null;
@@ -485,7 +493,7 @@ export default function App() {
 
   // Initialize Audio Engine instance once
   useEffect(() => {
-    audioEngineRef.current = new KinetophoneAudioEngine();
+    audioEngineRef.current = new MovementSynthAudioEngine();
     return () => {
       if (audioEngineRef.current) {
         audioEngineRef.current.destroy();
@@ -1139,14 +1147,14 @@ export default function App() {
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="text-sm sm:text-base font-semibold tracking-wider uppercase text-white">
-                  Kinetophone
+                  MovementSynth
                 </h1>
                 <span className="px-2 py-0.5 text-[10px] font-mono uppercase tracking-widest rounded-full bg-slate-800/90 text-cyan-300 border border-slate-700/80">
                   {activeScaleObj.name}
                 </span>
               </div>
               <p className="text-xs text-slate-400 hidden sm:block">
-                Optical Frame-Differencing &amp; Spatial Sound Installation
+                Optical Frame-Differencing &amp; Spatial Sound
               </p>
             </div>
           </div>
@@ -1176,7 +1184,7 @@ export default function App() {
               {cameraStatus === 'active' ? (
                 <>
                   <Camera className="w-3.5 h-3.5" />
-                  <span className="hidden md:inline">Optical Sensor</span>
+                  <span className="hidden md:inline">Camera</span>
                 </>
               ) : (
                 <>
@@ -1505,10 +1513,10 @@ export default function App() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
           <div className="max-w-lg w-full p-6 rounded-2xl bg-slate-900 border border-slate-700 shadow-2xl">
             <h3 className="text-lg font-bold text-white mb-2">
-              About Kinetophone Installation
+              About MovementSynth
             </h3>
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">
-              Kinetophone turns any webcam-equipped display into a responsive sound installation.
+              MovementSynth turns any webcam-equipped display into a responsive sound installation.
               All computer vision and audio synthesis run 100% locally in your browser with zero
               video recording or network transmission.
             </p>
