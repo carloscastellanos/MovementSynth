@@ -1,1 +1,1 @@
-export { default } from '../movemntSynth.jsx';
+export { default } from '../movementSynth.jsx';
