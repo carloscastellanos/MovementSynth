@@ -1521,6 +1521,9 @@ export default function App() {
               All computer vision and audio synthesis run 100% locally in your browser with zero
               video recording or network transmission.
             </p>
+            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">
+              Created by <a href="https://ccastellanos.com" target="_blank">Carlos Castellanos</a>
+            </p>
             <ul className="space-y-2 text-xs text-slate-300 mb-6 bg-slate-950/70 p-4 rounded-xl border border-slate-800">
               <li>
                 <strong className="text-cyan-300">1. Optical Frame Differencing:</strong> Compares
